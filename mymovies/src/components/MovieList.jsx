@@ -1,6 +1,8 @@
 import MovieCard from "./MovieCard";
 
-export default function MovieList({ title, movies }) {
+export default function MovieList({ title, movies, sortByRating }) {
+
+  const internalMovies = sortByRating === true ? (movies.toSorted((a,b) => b.rating - a.rating)) : (movies);
     
   function renderMovies(movies) {
     return movies.map((m) => <MovieCard key={m.id} movie={m} />);
@@ -9,13 +11,13 @@ export default function MovieList({ title, movies }) {
   return (
     <section>
       <h2 className="section-title">
-        {title} <small>({movies.length})</small>
+        {title} <small>({internalMovies.length})</small>
       </h2>
-      {movies.length === 0 ? (
+      {internalMovies.length === 0 ? (
         <p className="empty">Nenhum Filme</p>
       ) : (
         <section className="grid">
-          {renderMovies(movies)}
+          {renderMovies(internalMovies)}
         </section>
       )}
     </section>
