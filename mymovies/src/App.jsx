@@ -5,41 +5,42 @@ import MovieCard from './components/MovieCard';
 
 import db from '../db.json';
 import MovieList from './components/MovieList';
-import MovieStats from './components/MovieStats';
+import { useState } from 'react';
+import SearchBar from './components/SearchBar';
 
 function App() {
 
-  const movies = db.movies
-  const bestMovies = db.movies.filter( m => m.rating >= 9);
-  const thisCentury = db.movies.filter( m => m.year >= 2000);
-  const fromTheFuture = db.movies.filter( m => m.year >= 2026);
+  const [query, setQuery] = useState('');
+  const [favoriteIds, setFavoriteIds] = useState([])
 
-  let moviesByDirector = Object.groupBy(movies, (m) => m.director);
-  moviesByDirector = Object.entries(moviesByDirector)
-    .map(arr => ({director: arr[0],films: arr[1]}))
-    .filter(({director, films}) => films.length >= 3);
-
-  function renderDirectorMovies(directorMovies) {
-    return directorMovies.map(({director,films}) =>
-      <MovieList
-        key={director} 
-        title={director} 
-        movies={films} 
-        sortByRating
-      />
+  function toggleFavorite(id){
+    setFavoriteIds(
+      favoriteIds.includes(id)
+        ? favoriteIds.filter( favId => favId !== id)
+        : [...favoriteIds, id]
     )
   }
+
+  // derived state
+  const text = query.trim().toLowerCase();
+  const visibleMovies = db.movies.filter( m => m.title.toLowerCase().includes(text));
+
+
+  const movies = visibleMovies
+  const bestMovies = visibleMovies.filter( m => m.rating >= 9);
+  const thisCentury = visibleMovies.filter( m => m.year >= 2000);
+  const fromTheFuture = visibleMovies.filter( m => m.year >= 2026);
 
   return (
     <>
       <main className="app">
-        <Header />
-        <MovieStats movies={movies} />
-        <MovieList title='Os Melhores' movies={bestMovies} />
-        <MovieList title='Deste Século' movies={thisCentury} />
-        <MovieList title='Do Futuro' movies={fromTheFuture} />
-        <MovieList title='Todos Os Filmes' movies={movies} sortByRating />
-        {renderDirectorMovies(moviesByDirector)}
+        <button onClick={()=>setQuery('dark')}>dark</button>
+        <Header favoriteCount={favoriteIds.length} />
+        <SearchBar query={query} onQueryChange={setQuery} />
+        <MovieList title='Os Melhores' movies={bestMovies} favoriteIds={favoriteIds} onToggleFavorite={toggleFavorite} />
+        <MovieList title='Deste Século' movies={thisCentury} favoriteIds={favoriteIds} onToggleFavorite={toggleFavorite}/>
+        <MovieList title='Do Futuro' movies={fromTheFuture} favoriteIds={favoriteIds} onToggleFavorite={toggleFavorite}/>
+        <MovieList title='Todos Os Filmes' movies={movies} favoriteIds={favoriteIds} onToggleFavorite={toggleFavorite}/>
       </main>
       <Footer />
     </>
