@@ -16,13 +16,13 @@ export default function MovieList({ title, movies, favoriteIds, onToggleFavorite
   return (
     <section>
       <h2 className="section-title">
-        {title} <small>({internalMovies.length})</small>
+        {title} <small>({movies.length})</small>
       </h2>
-      {internalMovies.length === 0 ? (
+      {movies.length === 0 ? (
         <p className="empty">Nenhum Filme</p>
       ) : (
         <section className="grid">
-          {renderMovies(internalMovies)}
+          {renderMovies(movies)}
         </section>
       )}
     </section>
