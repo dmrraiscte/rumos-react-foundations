@@ -1,27 +1,23 @@
 import { Footer } from "./components/Footer";
 import Header from "./components/Header";
-import MovieCard from "./components/MovieCard";
-
 import MovieList from "./components/MovieList";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import SearchBar from "./components/SearchBar";
 import useMovies from "./hooks/useMovies";
 import useDocumentTitle from "./hooks/useDocumentTitle";
 import useLocalStorage from "./hooks/useLocalStorage";
 
 function App() {
-
-  const {movies, isLoading, error} = useMovies();
+  const { movies, isLoading, error } = useMovies();
   const [query, setQuery] = useState("");
-  const [favoriteIds, setFavoriteIds] = useLocalStorage('favoriteIds', [])
+  const [favoriteIds, setFavoriteIds] = useLocalStorage("favoriteIds", []);
 
   useDocumentTitle(`My Movies (${favoriteIds.length} 💚)`);
-  
+
+  // Sessão 4: lifting state up. O state vive aqui e desce por props.
   function toggleFavorite(id) {
-    setFavoriteIds(
-      favoriteIds.includes(id)
-        ? favoriteIds.filter((favId) => favId !== id)
-        : [...favoriteIds, id],
+    setFavoriteIds((prev) =>
+      prev.includes(id) ? prev.filter((favId) => favId !== id) : [...prev, id],
     );
   }
 
@@ -48,30 +44,14 @@ function App() {
     }
     return (
       <>
-        <MovieList
-          title="Os Melhores"
-          movies={bestMovies}
-          favoriteIds={favoriteIds}
-          onToggleFavorite={toggleFavorite}
-        />
-        <MovieList
-          title="Deste Século"
-          movies={thisCentury}
-          favoriteIds={favoriteIds}
-          onToggleFavorite={toggleFavorite}
-        />
-        <MovieList
-          title="Do Futuro"
-          movies={fromTheFuture}
-          favoriteIds={favoriteIds}
-          onToggleFavorite={toggleFavorite}
-        />
-        <MovieList
-          title="Todos Os Filmes"
-          movies={visibleMovies}
-          favoriteIds={favoriteIds}
-          onToggleFavorite={toggleFavorite}
-        />
+        <MovieList title="Os Melhores" movies={bestMovies}
+          favoriteIds={favoriteIds} onToggleFavorite={toggleFavorite} />
+        <MovieList title="Deste Século" movies={thisCentury}
+          favoriteIds={favoriteIds} onToggleFavorite={toggleFavorite} />
+        <MovieList title="Do Futuro" movies={fromTheFuture}
+          favoriteIds={favoriteIds} onToggleFavorite={toggleFavorite} />
+        <MovieList title="Todos Os Filmes" movies={visibleMovies}
+          favoriteIds={favoriteIds} onToggleFavorite={toggleFavorite} />
       </>
     );
   }

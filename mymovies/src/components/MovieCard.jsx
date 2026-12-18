@@ -1,7 +1,5 @@
-
-
 export default function MovieCard({ movie, isFavorite, onToggleFavorite }) {
-  const {id, title, director, rating, year } = movie;
+  const { title, director, rating, year } = movie;
 
   return (
     <article className="card">
@@ -11,7 +9,7 @@ export default function MovieCard({ movie, isFavorite, onToggleFavorite }) {
       <span className={`badge ${rating >= 8 ? "high" : "normal"}`}>
         ⭐️ {rating?.toFixed(1) ?? "Sem Rating"}
       </span>
-      <button className="favorite" onClick={()=>onToggleFavorite(id)}>
+      <button className="favorite" onClick={onToggleFavorite}>
         {isFavorite ? "❤️" : "🤍"}
       </button>
     </article>
