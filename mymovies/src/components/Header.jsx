@@ -22,6 +22,7 @@ export default function Header() {
       <nav className="nav">
         <NavLink to='/' > 🎬 Filmes</NavLink>
         <NavLink to='/about' >About</NavLink>
+        <NavLink to='/favorites' >Favoritos</NavLink>
       </nav>
     </header>
   );

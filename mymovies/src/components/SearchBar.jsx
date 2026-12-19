@@ -1,4 +1,4 @@
-export default function SearchBar({query, onQueryChange}) {
+export default function SearchBar({query, param, onQueryChange}) {
 
   return (
     <div className="search">
@@ -6,7 +6,7 @@ export default function SearchBar({query, onQueryChange}) {
         type="search"
         placeholder="pesquisar por titulo"
         value={query}
-        onChange={(event) => onQueryChange(event.target.value)}
+        onChange={(event) => onQueryChange({[param]: event.target.value})}
       />
     </div>
   );
