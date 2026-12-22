@@ -2,6 +2,7 @@ import { useNavigate, useParams } from "react-router"
 import useMovies from '../hooks/useMovies';
 import { use } from "react";
 import { FavoritesContext } from '../contexts/favorites-context';
+import RatingForm from "../components/RatingForm";
 
 
 export default function MovieDetailsPage() {
@@ -34,12 +35,10 @@ export default function MovieDetailsPage() {
       <p className="subtitle">
         {movie.director} · {movie.year}
       </p>
-      <span className={`badge ${movie.rating >= 8 ? "high" : "normal"}`}>
-        ⭐️ {movie.rating?.toFixed(1) ?? "Sem Rating"}
-      </span>
       <button className="favorite" onClick={() => toggleFavorite(movie.id)}>
         {isFavorite ? "💚" : "🤍"}
       </button>
+      <RatingForm movie={movie}></RatingForm>
     </article>
   )
 }
