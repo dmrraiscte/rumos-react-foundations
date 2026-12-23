@@ -1,23 +1,25 @@
 import { useNavigate, useParams } from "react-router";
-import useMovies from "../hooks/useMovies";
 import { use } from "react";
 import { FavoritesContext } from "../contexts/favorites-context";
 import RatingForm from "../components/RatingForm";
+import useMovie from "../hooks/useMovie";
 
 export default function MovieDetailsPage() {
     const { id } = useParams();
     const navigate = useNavigate();
-    const { movies, isLoading } = useMovies();
+    const { movie, isLoading, error } = useMovie(id);
     const { favoriteIds, toggleFavorite } = use(FavoritesContext);
 
     if (isLoading) {
         return <p className="status">A carregar o Filme ....</p>;
     }
 
-    const movie = movies.find((m) => m.id === id);
-
     if (!movie) {
         return <p className="status error">Não Ha filme com o id : {id}</p>;
+    }
+
+    if(error) {
+      return <p className="status error">Ocorreu um erro ao procurar o filme com id : {id}</p>
     }
 
     const isFavorite = favoriteIds.includes(movie.id);
